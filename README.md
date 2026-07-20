@@ -1,4 +1,4 @@
-## 🫀 Heart Disease Prediction System
+## 🫀 Heart Disease Detection System
 
 This project aims to predict the likelihood of heart disease using machine learning techniques. The system processes medical data such as age, gender, smoking habits, blood pressure, cholesterol levels, and other clinical parameters to generate a risk prediction. It provides a user-friendly interface where users can input health details and instantly get a prediction result.
 
