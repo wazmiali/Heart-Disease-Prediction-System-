@@ -9,7 +9,7 @@ This project aims to predict the likelihood of heart disease using machine learn
 * Heart disease prediction with high accuracy
 * Web-based UI form for entering patient data
 * Flask backend for model inference
-* Display of prediction results with clear medical interpretation
+* Display of prediction results with clear medical interpretation.
 
 ### 🧠 Technologies Used
 
