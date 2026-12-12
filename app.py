@@ -896,5 +896,176 @@ def report_route():
     )
 
 
+HEALTH_INFO = {
+    "heart disease": (
+        "Heart disease refers to several types of cardiovascular conditions. "
+        "The most common type is coronary artery disease, which affects blood flow to the heart. "
+        "Risk factors include high blood pressure, high cholesterol, smoking, diabetes, and obesity. "
+        "Preventive measures include a healthy diet, regular exercise, and managing stress."
+    ),
+    "blood pressure": (
+        "Blood pressure measures the force of blood against artery walls. "
+        "Normal is below 120/80 mmHg. Elevated is 120-129/<80 mmHg. "
+        "High blood pressure (hypertension) is 130+/80+ mmHg. "
+        "Lifestyle changes like reducing sodium, exercising, and managing weight can help lower it."
+    ),
+    "cholesterol": (
+        "Cholesterol is a fatty substance in the blood. Total cholesterol should ideally be below 200 mg/dL. "
+        "LDL ('bad') cholesterol should be below 100 mg/dL. HDL ('good') should be 60 mg/dL or higher. "
+        "High cholesterol increases risk of heart disease and stroke. Diet, exercise, and medication can manage it."
+    ),
+    "bmi": (
+        "BMI (Body Mass Index) measures body fat based on height and weight. "
+        "Underweight: below 18.5, Normal: 18.5-24.9, Overweight: 25-29.9, Obese: 30+. "
+        "Maintaining a healthy BMI reduces risk of heart disease, diabetes, and certain cancers."
+    ),
+    "glucose": (
+        "Glucose (blood sugar) is the body's main energy source. Normal fasting glucose is below 100 mg/dL. "
+        "Prediabetes is 100-125 mg/dL. Diabetes is 126+ mg/dL on two occasions. "
+        "Managing glucose through diet, exercise, and medication prevents complications."
+    ),
+    "smoking": (
+        "Smoking damages blood vessels, raises blood pressure, and significantly increases heart disease risk. "
+        "Smokers are 2-4 times more likely to develop heart disease than non-smokers. "
+        "Quitting smoking improves heart health within weeks and reduces risk over time."
+    ),
+    "exercise": (
+        "Regular physical activity strengthens the heart, improves circulation, and helps manage weight, "
+        "blood pressure, and cholesterol. Aim for at least 150 minutes of moderate aerobic activity per week, "
+        "or 75 minutes of vigorous activity. Even walking 30 minutes daily makes a difference."
+    ),
+    "diet": (
+        "A heart-healthy diet includes fruits, vegetables, whole grains, lean proteins, and healthy fats "
+        "(like olive oil and fish). Limit saturated fats, trans fats, sodium, added sugars, and processed foods. "
+        "The Mediterranean and DASH diets are well-supported for cardiovascular health."
+    ),
+    "stress": (
+        "Chronic stress contributes to high blood pressure, inflammation, and unhealthy coping behaviors "
+        "like overeating or smoking. Manage stress through mindfulness, exercise, adequate sleep, "
+        "social support, and professional help when needed."
+    ),
+    "sleep": (
+        "Quality sleep is essential for heart health. Adults should aim for 7-9 hours per night. "
+        "Poor sleep is linked to high blood pressure, obesity, diabetes, and increased heart disease risk. "
+        "Maintain a consistent sleep schedule and limit screen time before bed."
+    ),
+    "diabetes": (
+        "Diabetes doubles the risk of heart disease and stroke. Type 2 diabetes is most common and "
+        "strongly linked to lifestyle factors. Managing blood sugar through diet, exercise, medication, "
+        "and regular monitoring is critical for reducing cardiovascular complications."
+    ),
+    "stroke": (
+        "A stroke occurs when blood flow to part of the brain is interrupted. Warning signs include sudden "
+        "numbness, confusion, trouble speaking, severe headache, and vision problems. Risk factors include "
+        "high blood pressure, smoking, diabetes, and high cholesterol. FAST (Face, Arms, Speech, Time) "
+        "is the key emergency recognition guide."
+    ),
+    "risk factors": (
+        "Major cardiovascular risk factors include: high blood pressure, high cholesterol, smoking, "
+        "diabetes, obesity, physical inactivity, unhealthy diet, excessive alcohol, family history, "
+        "and age. Many are modifiable through lifestyle changes and medical management."
+    ),
+    "prevention": (
+        "Preventing heart disease involves: eating a balanced diet low in saturated and trans fats, "
+        "exercising regularly, maintaining a healthy weight, not smoking, limiting alcohol, managing "
+        "stress, getting adequate sleep, and regular health screenings. Early detection saves lives."
+    ),
+    "heart attack": (
+        "Heart attack symptoms include chest pain or discomfort, pain in arms/back/jaw, shortness of "
+        "breath, nausea, cold sweat, and lightheadedness. Women may experience less typical symptoms "
+        "like fatigue or back pain. Call emergency services immediately — every minute matters. "
+        "Chewing aspirin may help if advised by emergency responders."
+    ),
+    "medication": (
+        "Common heart medications include statins (cholesterol), beta-blockers (blood pressure/heart "
+        "rate), ACE inhibitors (blood pressure), antiplatelets (blood thinning), and diabetes medications. "
+        "Always take medications as prescribed and discuss side effects with your doctor. Never stop "
+        "medication without medical guidance."
+    ),
+}
+
+CHATBOT_KEYWORDS = {
+    "heart attack": ["heart attack", "chest pain", "cardiac arrest", "heart attack symptoms"],
+    "heart disease": ["heart disease", "heart failure", "cardiovascular", "cardiac", "heart condition", "heart problem"],
+    "blood pressure": ["blood pressure", "hypertension", "bp", "high bp", "low bp", "bp reading"],
+    "cholesterol": ["cholesterol", "ldl", "hdl", "triglyceride", "lipid"],
+    "bmi": ["bmi", "body mass index", "weight category", "obese", "overweight"],
+    "glucose": ["glucose", "blood sugar", "sugar level", "diabetes", "hyperglycemia", "hypoglycemia"],
+    "smoking": ["smoking", "cigarette", "tobacco", "quit smoking", "vaping"],
+    "exercise": ["exercise", "workout", "physical activity", "fitness", "walking", "running"],
+    "diet": ["diet", "nutrition", "eating", "food", "healthy eating", "meal"],
+    "stress": ["stress", "anxiety", "mental health", "mental wellbeing"],
+    "sleep": ["sleep", "insomnia", "rest", "sleep quality"],
+    "diabetes": ["diabetes", "type 1", "type 2", "insulin", "blood sugar"],
+    "stroke": ["stroke", "brain attack", "paralysis"],
+    "risk factors": ["risk factor", "cause", "why", "risk"],
+    "prevention": ["prevent", "prevention", "avoid", "reduce risk", "lower risk"],
+    "medication": ["medication", "medicine", "drug", "pill", "prescription", "side effect"],
+}
+
+
+CHATBOT_GREETINGS = [
+    "Hello! I'm the Heart Health Assistant. Ask me about heart disease, blood pressure, cholesterol, diet, exercise, or any health topic.",
+    "Hi there! I can help answer questions about heart health, risk factors, and preventive care. What would you like to know?",
+    "Welcome! I'm here to help with heart disease information and health guidance. Feel free to ask about symptoms, prevention, or healthy living.",
+]
+
+CHATBOT_FAREWELLS = [
+    "Take care of your heart! Remember, small healthy choices add up over time. Stay hydrated and keep moving.",
+    "Stay heart-healthy! If you have more questions later, don't hesitate to reach out. Wishing you well.",
+    "Remember: prevention is the best medicine. Keep up the healthy habits and take care!",
+]
+
+CHATBOT_DEFAULT = (
+    "I'm not sure about that specific topic. Try asking about: heart disease, blood pressure, cholesterol, "
+    "BMI, glucose/ diabetes, smoking, exercise, diet, stress, sleep, stroke, heart attack, risk factors, "
+    "prevention, or medication. I provide general health information — always consult a doctor for personal medical advice."
+)
+
+
+def get_chatbot_response(message):
+    text = message.lower().strip()
+    if not text:
+        return "Please type a health-related question so I can help you."
+
+    for greeting in ("hello", "hi", "hey", "greetings", "good morning", "good afternoon", "good evening"):
+        if greeting in text.split():
+            import random
+            return random.choice(CHATBOT_GREETINGS)
+
+    for farewell in ("bye", "goodbye", "quit", "exit", "thanks", "thank you", "see you"):
+        if farewell in text.split():
+            import random
+            return random.choice(CHATBOT_FAREWELLS)
+
+    best_match = None
+    best_score = 0
+    for category, keywords in CHATBOT_KEYWORDS.items():
+        score = sum(1 for kw in keywords if kw in text)
+        if score > best_score:
+            best_score = score
+            best_match = category
+
+    if best_match and best_match in HEALTH_INFO:
+        return HEALTH_INFO[best_match]
+
+    import random
+    fallback_choices = [
+        CHATBOT_DEFAULT,
+        "That topic may require personalized medical advice. I can share general info on heart disease, blood pressure, cholesterol, diet, exercise, or prevention. What interests you?",
+        "For specific medical concerns, always consult your physician. I can provide general wellness information on many heart health topics. Try asking about prevention, risk factors, or healthy lifestyle habits.",
+    ]
+    return random.choice(fallback_choices)
+
+
+@app.route("/chat", methods=["POST"])
+def chat_route():
+    from flask import jsonify
+    data = request.get_json(silent=True) or {}
+    message = str(data.get("message", ""))
+    response = get_chatbot_response(message)
+    return jsonify({"response": response})
+
+
 if __name__ == "__main__":
     app.run(debug=True)

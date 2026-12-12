@@ -450,6 +450,65 @@
         </form>
     </div>
 
+    <footer class="app-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="Heart Predictor logo">
+                <div>
+                    <strong>Heart Predictor Pro</strong>
+                    <small>AI-Powered Heart Disease Screening</small>
+                </div>
+            </div>
+            <div class="footer-links">
+                <a href="/" title="Home">Home</a>
+                <a href="https://www.heart.org/" target="_blank" rel="noopener">Heart Health Info</a>
+                <a href="https://www.cdc.gov/heart-disease/" target="_blank" rel="noopener">CDC Heart Disease</a>
+                <a href="https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases" target="_blank" rel="noopener">WHO CVD</a>
+            </div>
+            <div class="footer-disclaimer">
+                <p>This tool provides screening estimates only and is not a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider for personalized guidance.</p>
+                <small>&copy; {{ generated_now }} Heart Predictor Pro. All rights reserved.</small>
+            </div>
+        </div>
+    </footer>
+
+    <div class="chatbot-overlay" id="chatbotOverlay">
+        <div class="chatbot-container" id="chatbotContainer">
+            <div class="chatbot-header">
+                <div class="chatbot-title">
+                    <span class="chatbot-avatar"></span>
+                    <div>
+                        <strong>Heart Health Assistant</strong>
+                        <small>AI-Powered Health Info</small>
+                    </div>
+                </div>
+                <div class="chatbot-actions">
+                    <button type="button" class="chatbot-minimize" id="chatbotMinimize" title="Minimize">–</button>
+                    <button type="button" class="chatbot-close" id="chatbotClose" title="Close">&times;</button>
+                </div>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="chatbot-message bot">
+                    <p>Hello! I'm the Heart Health Assistant. Ask me about heart disease, blood pressure, cholesterol, diet, exercise, or any health topic.</p>
+                </div>
+            </div>
+            <div class="chatbot-quick-actions" id="chatbotQuickActions">
+                <button type="button" class="quick-btn" data-question="What are the risk factors for heart disease?">Risk Factors</button>
+                <button type="button" class="quick-btn" data-question="How can I lower my blood pressure?">Lower BP</button>
+                <button type="button" class="quick-btn" data-question="What is a healthy diet for the heart?">Heart Diet</button>
+                <button type="button" class="quick-btn" data-question="What are the symptoms of a heart attack?">Heart Attack</button>
+            </div>
+            <div class="chatbot-input-area">
+                <input type="text" id="chatbotInput" placeholder="Ask a health question..." autocomplete="off">
+                <button type="button" id="chatbotSend" title="Send"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+            </div>
+        </div>
+    </div>
+
+    <button type="button" class="chatbot-fab active" id="chatbotFab" title="Open Health Assistant">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+    </button>
+
     <script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
 </html>
